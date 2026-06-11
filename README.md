@@ -46,6 +46,6 @@ pytest -q
 
 ## 後續方向
 
-- 加入 schema validation
-- 加入 CI workflow
-- 擴充更多 mock coverage 與測試報告輸出
+- 補充 CI 使用說明與執行策略
+- 增加測試報告輸出
+- 擴充更多 mock coverage
