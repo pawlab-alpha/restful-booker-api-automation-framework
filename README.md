@@ -16,11 +16,26 @@
 - 負向測試：錯誤帳密、空帳密、無效 booking id、未授權 `PUT/PATCH/DELETE`
 - 單元模擬測試：驗證 `AuthClient` 與 `BookingClient` 是否正確組裝 request
 
+### 專案亮點
+
+- 使用 `BaseClient`、`AuthClient`、`BookingClient` 封裝 API 呼叫，集中管理 URL、headers、payload 與授權資訊
+- 將測試分成 `integration`、`negative`、`unit mock` 三層，讓不同測試目的分開管理
+- 使用 `BookingDataFactory` 統一管理測試資料，減少重複 payload
+- 使用 `conftest.py` 管理 `base_url`、client fixture 與 `auth_token`
+- 使用 `.env` 管理 `BASE_URL`、`AUTH_USERNAME`、`AUTH_PASSWORD`
+- 建立 GitHub Actions workflow，讓 `unit tests` 自動執行，`integration` 與 `negative tests` 以手動觸發控制外部 API 風險
+
+### 測試分層策略
+
+- `integration tests`：驗證 API 主流程，例如 `create/get`、`put/get`、`patch/get`、`delete/get`
+- `negative tests`：驗證錯誤帳密、無效 booking id、未授權操作
+- `unit mock tests`：不依賴 public API，專注驗證 client 是否正確組裝 request
+
 ## 專案結構
 
 ```text
 clients/   API client 封裝
-data/      測試資料工廠
+data/      測試資料class模板
 tests/
   integration/  主流程測試
   negative/     負面測試
@@ -41,8 +56,8 @@ pytest -q
 ## 已知限制
 
 - 本專案使用 public playground API，測試資料可能被重置
-- public environment 穩定性不一定固定
-- 部分測試採用操作後立即 `GET` 驗證，降低環境波動影響
+- public environment 穩定性不可控
+- 因此，部分測試會在操作後立即 `GET` 驗證，降低環境波動影響
 
 ## 後續方向
 
