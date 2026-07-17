@@ -1,6 +1,7 @@
 # Restful Booker API 自動化測試框架
 
 這是一個使用 `Python`、`pytest`、`requests` 建立的 API 自動化測試專案，測試目標為公開的 `Restful Booker` API
+專案涵蓋 CRUD 主流程、負向測試與 unit mock tests，並透過 client abstraction、fixture 管理與 CI 策略提升可維護性與穩定性。
 
 ## 專案重點
 
